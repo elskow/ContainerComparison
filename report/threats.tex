@@ -16,9 +16,9 @@
         buildah, bridge vs netavark) are what ``using the engine'' means in
         practice and are analyzed as such, not controlled away.
   \item \textbf{g6 native arms skipped.} The guest lacked host binaries for
-        http-echo/nginx/node; native rows are logged as skipped rather than
-        fabricated, so g6 compares container arms only, anchored by g2's
-        fork baseline.
+        http-echo/nginx/node, so the g6 comparison covers container arms only,
+        anchored by g2's fork baseline. The gap is reported as not measured
+        rather than approximated.
   \item \textbf{$n=5$ trials.} Bounds the Wilcoxon minimum $p$ at 0.0625;
         per-test repetition counts (100 g2 reps, 900 CLI samples, 45 wrk
         runs) give tight IQRs but no population-level significance.
@@ -27,45 +27,63 @@
         falls outside stress-ng's own metrics window.
 \end{itemize}
 
-\section{Reproducibility}\label{sec:repro}
+\section{Artifacts and Reproducibility}\label{sec:repro}
 
-\texttt{nix build .\#nixosConfigurations.bench.config.system.build.vm}
-produces the guest; \texttt{nix develop} then \texttt{uv sync} provides
-tooling; \texttt{make env-report}, \texttt{make bench-all}, and
-\texttt{make analyze} regenerate every number and figure. The analysis
-pipeline (\texttt{bench/analyze.py}, \texttt{bench/report\_figs.py}) reads
-only committed CSVs and emits \texttt{summary.csv}, \texttt{overhead.csv},
-\texttt{wilcoxon.csv}, and all figures. 163 proof artifacts (engine
-\texttt{system df}, stress-ng briefs, iperf output, pidstat logs) and the
-environment manifest are committed under \texttt{results/}.
-      
-\begin{thebibliography}{9}
+The environment is fully declarative: one machine description specifies the
+guest (kernel, CPU governor, disabled background services) and the exact
+versions of every benchmarking tool. Re-running the campaign on a rebuilt
+guest reproduces the environment bit-for-bit; the measurement procedure
+(section~\ref{sec:method}) then regenerates every number and figure in
+section~\ref{sec:results}. The complete per-observation dataset, the summary
+and significance tables, and raw tool outputs backing each metric (stress-ng
+briefs, iperf transcripts, pidstat logs, engine disk-usage reports) are
+preserved alongside this report.
 
-\bibitem{felter2015} W. Felter, A. Ferreira, R. Rajamony, J. Rubio,
-``An Updated Performance Comparison of Virtual Machines and Linux
-Containers,'' IBM Research, 2015.
+\appendix
+\section{Full Summary Tables}\label{app:tables}
 
-\bibitem{kozhirbayev2017} Z. Kozhirbayev, R. O. Sinnot, ``A Performance
-Comparison of Container-Based Technologies for the Cloud,'' Future
-Generation Computer Systems, vol.~68, 2017.
+\begin{table}[h]
+\centering
+\caption{Complete medians per arm and test (part 1: lifecycle and image
+operations). n/a: no native analog; n/m: not measured (host binary absent).}
+\label{tab:app1}
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+Test & Metric & docker:rootful & podman:rootful & podman:rootless \\
+\midrule
+exec \texttt{true} & latency (ms) & 33.4 & 165.1 & 186.4 \\
+run+rm \texttt{true} & latency (ms) & 394.8 & 471.5 & 337.3 \\
+rm stopped & latency (ms) & 50.3 & 56.1 & 66.4 \\
+stop running & latency (ms) & 10{,}173 & 10{,}263 & 10{,}243 \\
+cold pull & latency (ms) & 5{,}792 & 5{,}340 & 5{,}436 \\
+cold build & latency (ms) & 50{,}291 & 49{,}566 & 44{,}798 \\
+incremental build & latency (ms) & 445 & 566 & 442 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\bibitem{casalicchio2017} E. Casalicchio, V. Iannucci, ``The State-of-the-Art
-in Container Technologies: Application, Orchestration and Security,''
-ICPE~'17.
-
-\bibitem{djordjevic2022} V.~Djordjevic et al., ``Performance Comparison of
-Container Runtimes in IoT Scenarios,'' 2022.
-
-\bibitem{melo2023} C.~Melo et al., ``Benchmarking Container Runtimes: Docker
-vs Podman,'' WETICE~2023.
-
-\bibitem{baresi2023} L.~Baresi et al., ``An Empirical Study on Rootless
-Container Execution,'' arXiv:2303.04080, 2023.
-
-\bibitem{straesser2023} M.~Straesser et al., ``An Analysis of Container
-Runtime Overheads on HPC Systems,'' CCGrid~2023.
-
-\bibitem{redhat-perf} Red Hat, Podman performance notes,
-\texttt{containers/podman} documentation.
-
-\end{thebibliography}
+\begin{table}[h]
+\centering
+\caption{Complete medians per arm and test (part 2: concurrency and
+applications).}
+\label{tab:app2}
+\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+Test & Metric & docker:rootful & podman:rootful & podman:rootless \\
+\midrule
+spawn 10 seq. & seconds & 2.42 & 1.48 & 1.53 \\
+spawn 50 seq. & seconds & 12.14 & 7.58 & 7.73 \\
+spawn 100 seq. & seconds & 24.50 & 15.38 & 15.42 \\
+spawn 100 par. & seconds & 12.18 & 8.94 & 8.74 \\
+CLI \texttt{ps -q} & latency (ms) & 74.4 & 23.1 & 29.1 \\
+echo & issue (ms) & 116.4 & 103.8 & 97.2 \\
+echo & steady RPS & 81{,}568 & 110{,}320 & 70{,}090 \\
+nginx & issue (ms) & 128.6 & 104.2 & 101.6 \\
+nginx & steady RPS & 80{,}338 & 97{,}922 & 87{,}405 \\
+node & issue (ms) & 128.0 & 101.9 & 103.0 \\
+node & steady RPS & 79{,}733 & 76{,}483 & 86{,}837 \\
+\bottomrule
+\end{tabular}
+\end{table}

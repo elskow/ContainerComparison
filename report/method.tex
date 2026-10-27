@@ -24,14 +24,15 @@ OCI runtime & runc 1.3.4 on all arms (recorded, not force-matched) \\
 \end{tabular}
 \end{table}
 
-The whole software stack is pinned by a NixOS/Nix flake: \texttt{hyperfine},
-\texttt{sysstat}, \texttt{fio}, \texttt{iperf3}, \texttt{stress-ng},
-\texttt{uv}, plus guest configuration (CPU governor \texttt{performance},
-cron/timers disabled, dedicated \texttt{bench} user, \texttt{dockerSocket}
-disabled so Podman stays independent). The driver is a pure-Python package
-(\texttt{bench/}) executed with uv; results land in one long-format CSV
-\texttt{(ts,trial,engine,mode,group,test,rep,metric,unit,value)}, one row per
-observation.
+The measurement environment removes common confounders at the guest level: the
+CPU governor is set to \texttt{performance}, periodic background jobs (cron and
+systemd timers) are disabled, and the Docker and Podman installations are kept
+independent so that configuring one cannot silently change the other. All
+benchmarking tools (\texttt{hyperfine}, \texttt{sysstat}, \texttt{fio},
+\texttt{iperf3}, \texttt{stress-ng}) and the guest configuration itself are
+pinned declaratively, so the environment can be reconstructed exactly. Every
+observation is recorded as one row containing a timestamp, trial number, arm,
+test group, test name, repetition, metric name, unit, and value.
 
 \subsection{Experimental design}
 
@@ -83,5 +84,6 @@ node (per-request fib): startup TTFB + wrk p50/p99/RPS \\
 Each g6 app isolates a different serving path: echo is nearly pure engine
 overhead (static Go binary), nginx adds an event loop and network stack, node
 adds an app runtime with per-request fib computation. Native arms run the same
-binaries directly on the host; absent host binaries are logged as
-\texttt{skipped} rows rather than silently dropped.
+binaries directly on the host. Where a binary was unavailable on the host
+(all three g6 apps), the native comparison for that app is reported as not
+measured rather than approximated.
