@@ -26,15 +26,15 @@ podman:rootless & 0.8 & 106.7 \\
 \centering
 \includegraphics[width=0.6\linewidth]{figs/idle-footprint.pdf}
 \caption{Engine resident set at idle and while 100 containers run (log
-scale). Docker's daemon pair never shrinks; Podman has no daemon to keep.}
+scale). Docker's daemon pair never shrinks. Podman has no daemon to keep.}
 \label{fig:idle}
 \end{figure}
 
 Docker holds a permanently resident daemon pair (dockerd + containerd,
 $\sim$155\,MB combined even with zero containers); Podman's fork-exec model
-leaves $\sim$0.8\,MB resident --- the CLI process exits and takes its engine
+leaves $\sim$0.8\,MB resident because the CLI process exits and takes its engine
 with it. Under 100-container load Docker grows to 726\,MB and retains
-174\,MB after churn; Podman returns to baseline.
+174\,MB after churn. Podman returns to baseline.
 
 \subsection{Lifecycle (g2, 100 reps each, hyperfine)}
 
@@ -47,7 +47,7 @@ fork+exit of \texttt{true}, the closest analog to the container operations.}
 \toprule
 Operation & native & docker:rootful & podman:rootful & podman:rootless \\
 \midrule
-fork+exit \texttt{true} & 0.23 & --- & --- & --- \\
+fork+exit \texttt{true} & 0.23 & n/a & n/a & n/a \\
 exec \texttt{true} in container & (0.23) & 33.4 & 165.1 & 186.4 \\
 run + rm \texttt{true} & (0.23) & 394.8 & 471.5 & 337.3 \\
 rm stopped container & n/a & 50.3 & 56.1 & 66.4 \\
@@ -61,7 +61,7 @@ nginx TTFB after start & n/a & 3.5 & 3.2 & 3.9 \\
 \centering
 \includegraphics[width=0.85\linewidth]{figs/g2-lifecycle.pdf}
 \caption{Lifecycle operations (log scale). Exec is where Podman's
-conmon-per-session design costs the most; run+rm is where its lack of daemon
+conmon-per-session design costs the most. run+rm is where its lack of daemon
 IPC wins.}
 \label{fig:lifecycle}
 \end{figure}
@@ -91,7 +91,7 @@ build max RSS (KB) & 28{,}800 & 77{,}780 & 77{,}776 \\
 \end{tabular}
 \end{table}
 
-Build times span $\sim$12\%; Podman rootless is fastest on cold build and
+Build times span $\sim$12\%. Podman rootless is fastest on cold build and
 pull. Docker's BuildKit executes each \texttt{RUN} as a short-lived bare
 \texttt{runc} child (peak RSS 28.8\,MB), while buildah runs the whole build
 inside the fat Podman process (77.8\,MB).
@@ -124,7 +124,7 @@ baseline.}
 \label{fig:overhead}
 \end{figure}
 
-Compute and memory overheads are $\le 1.7\%$ --- statistically
+Compute and memory overheads are $\le 1.7\%$, statistically
 indistinguishable from native. Rootless Podman's sequential-write penalty
 ($-5.7\%$) is the only I/O cell above noise, consistent with overlayfs
 copy-up plus \texttt{userxattr} in the user namespace

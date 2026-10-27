@@ -5,11 +5,11 @@ more often asserted than measured. This work measures it empirically for four
 execution arms on one Linux kernel:
 
 \begin{itemize}
-  \item \textbf{native} --- processes run directly on the host (baseline);
-  \item \textbf{docker:rootful} --- Docker Engine 29.1.3, privileged daemon, runc;
-  \item \textbf{podman:rootful} --- Podman 4.9.3 under \texttt{sudo}
+  \item \textbf{native}: processes run directly on the host (baseline);
+  \item \textbf{docker:rootful}: Docker Engine 29.1.3, privileged daemon, runc;
+  \item \textbf{podman:rootful}: Podman 4.9.3 under \texttt{sudo}
         (daemonless, but root), runc;
-  \item \textbf{podman:rootless} --- Podman 4.9.3 as an unprivileged user in a
+  \item \textbf{podman:rootless}: Podman 4.9.3 as an unprivileged user in a
         user namespace, runc.
 \end{itemize}
 
@@ -41,7 +41,7 @@ showed containers sit close to bare metal; we quantify the residual gap on
 modern runtimes. Kozhirbayev and Sinnot~\cite{kozhirbayev2017} compared
 container and VM performance across CaaS platforms. Casalicchio and
 Iannucci~\cite{casalicchio2017} measured Docker-in-Docker layered overhead and
-urged controlling storage driver and namespace configuration --- our fixed
+urged controlling storage driver and namespace configuration. Our fixed
 overlayfs setup and pinned kernel follow that advice. Djordjevic et
 al.~\cite{djordjevic2022} showed IoT-scenario overheads are
 workload-dependent, motivating our six test groups instead of a single

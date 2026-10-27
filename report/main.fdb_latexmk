@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1793089195.4726 "main.tex" "main.pdf" "main" 1793089196.91976 0
+["pdflatex"] 1793091498.69655 "main.tex" "main.pdf" "main" 1793091499.81452 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
@@ -129,6 +129,7 @@
   "/usr/local/texlive/2025/texmf-dist/tex/latex/caption/subcaption.sty" 1690576852 12494 0c0cdb824278a4d51cefeb2e79901315 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1579991033 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty" 1739306980 46850 d87daedc2abdc653769a6f1067849fe0 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/float/float.sty" 1137110151 6749 16d2656a1984957e674b149555f1ea1d ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty" 1578002852 41601 9cf6c5257b1bc7af01a58859749dd37a ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg" 1459978653 1213 620bba36b25224fa9b7e1ccb4ecb76fd ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
@@ -187,13 +188,13 @@
   "figs/g6-node.pdf" 1793084255.32668 17531 0926b4b87766e949d5e76243a4beb110 ""
   "figs/idle-footprint.pdf" 1793084255.23154 15357 47302d2c0626e32bf2d806b316e7d7a4 ""
   "figs/overhead-summary.pdf" 1793084254.99598 15980 c205481103a3d1385faec6d1c186e3f5 ""
-  "intro.tex" 1793086177.05167 3093 aa1c02eba1303cda11111590b4e982ab ""
-  "main.aux" 1793089196.79085 16278 3634683f37dfb5f34e7857f4a5577698 "pdflatex"
-  "main.out" 1793089196.79432 4469 814277ebbb2c24819afb74856b9d0646 "pdflatex"
-  "main.tex" 1793088808.65315 2481 0fa462b5b07ea7dafdcbec8440c0ad51 ""
-  "mechanisms.tex" 1793089186.83702 10331 15be286ec682e9a61d61a12d3a68c4e9 ""
-  "method.tex" 1793085884.81611 3901 712fc0f593a2b434b83515d2d1b87e9f ""
-  "results.tex" 1793086487.2929 7314 989245c8136227bd715f7ec1f10d6c85 ""
+  "intro.tex" 1793091350.53385 3078 1b3d06ee41de877e9b482f74434e5091 ""
+  "main.aux" 1793091499.70823 16176 104eb4e7f8d1bf90a975ed72c5afcf23 "pdflatex"
+  "main.out" 1793091499.7094 4469 814277ebbb2c24819afb74856b9d0646 "pdflatex"
+  "main.tex" 1793091430.79316 2494 1b29f0258c501399449ada589cbcee36 ""
+  "mechanisms.tex" 1793091410.58178 10303 3d38c465548dd983ad151a0dc56a4bee ""
+  "method.tex" 1793091371.75772 3899 5cb4286d8f19484e040f3387fb6ad202 ""
+  "results.tex" 1793091489.25544 7315 3136f35722d52fd0a7b4b8ec050bb224 ""
   "threats.tex" 1793088973.76181 3897 d9bd8d803f60cddf689445b1e6afe38f ""
   (generated)
   "main.aux"

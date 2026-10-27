@@ -14,6 +14,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{listings}
+\usepackage{float}
 \usepackage[htt]{hyphenat}
 
 \captionsetup{font=small,labelfont=bf}
@@ -30,8 +31,8 @@
 \maketitle
 
 \begin{abstract}
-We measure the overhead of three container execution arms --- Docker rootful,
-Podman rootful, and Podman rootless --- against a native-process baseline on a
+We measure the overhead of three container execution arms (Docker rootful,
+Podman rootful, and Podman rootless) against a native-process baseline on a
 single KVM guest, across nine measurement dimensions grouped into six suites:
 idle footprint, lifecycle latency, image operations, steady-state resources,
 concurrency scaling, and real application serving. The design is paired and
