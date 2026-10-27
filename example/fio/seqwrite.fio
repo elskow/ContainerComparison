@@ -1,0 +1,9 @@
+[global]
+runtime=30
+time_based
+direct=1
+invalid=1
+
+[seqwrite]
+rw=write
+bs=1M

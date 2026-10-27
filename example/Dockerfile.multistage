@@ -1,0 +1,12 @@
+ARG INCREMENTAL=0
+FROM alpine:3.20 AS builder
+WORKDIR /src
+RUN apk add --no-cache build-base
+COPY app.c .
+RUN cc -O2 -static -o app app.c
+
+FROM alpine:3.20
+ARG INCREMENTAL
+RUN echo "incremental-${INCREMENTAL}" > /etc/patch.txt
+COPY --from=builder /src/app /usr/local/bin/app
+CMD ["/usr/local/bin/app"]
