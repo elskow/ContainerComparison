@@ -11,7 +11,7 @@ planes:
   framexleftmargin=14pt,aboveskip=4pt,belowskip=4pt,
   float=H}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \input{diagrams}
 \caption{Control-plane architecture. Docker keeps a resident daemon chain;
@@ -50,6 +50,7 @@ cold-process chain is the measured $+132$\,ms (rootful) and $+153$\,ms
     execCmd := exec.Command(r.conmonPath, args...)
 \end{lstlisting}
 
+\FloatBarrier
 \subsection{Run and ps: no daemon IPC ($1.6\times$ and $3\times$)}
 
 \texttt{podman run} creates the container entirely in the CLI process, so the
@@ -91,9 +92,10 @@ func (daemon *Daemon) Containers(ctx context.Context,
 
 The 74\,ms vs 23--29\,ms gap is the HTTP + JSON + daemon hop.
 
+\FloatBarrier
 \subsection{Networking: kernel path vs userspace relay ($\sim$16\%)}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \input{diagrams-net}
 \caption{Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta
@@ -117,6 +119,7 @@ relay cost is real but smaller than rootful netavark's gap to Docker.
         DefaultRootlessNetworkCmd: "pasta",
 \end{lstlisting}
 
+\FloatBarrier
 \subsection{Storage: why only rootless pays on writes ($-5.7\%$)}
 
 All three arms use native kernel overlayfs. Rootless Podman mounts overlay
@@ -147,6 +150,7 @@ func canUseRootlessOverlay() bool {
     }
 \end{lstlisting}
 
+\FloatBarrier
 \subsection{Build: BuildKit-in-dockerd vs buildah-in-process}
 
 Docker builds run inside the resident daemon: an embedded BuildKit controller
@@ -185,6 +189,7 @@ func initBuildkit(ctx context.Context, d *daemon.Daemon, ...) (...) {
     create := exec.Command(runtime, args...)
 \end{lstlisting}
 
+\FloatBarrier
 \subsection{The idle cliff ($197\times$)}
 
 Dockerd supervises containerd as a child and keeps both resident, plus one
