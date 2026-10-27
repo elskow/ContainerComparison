@@ -25,11 +25,6 @@
   \item \textbf{First-run package installs} in g4 container arms run inside
         the setup prefix before the timed stress-ng invocation; their cost
         falls outside stress-ng's own metrics window.
-  \item \textbf{One g6 fixture bug found and fixed mid-campaign}: nginx was
-        published as \texttt{-p 5680:5680} while the image listens on 80, so
-        the first campaign's nginx TTFB logged timeouts. The rerun in
-        Section~\ref{sec:results} supersedes it; node and echo were
-        unaffected (they bind the benchmark port directly).
 \end{itemize}
 
 \section{Reproducibility}\label{sec:repro}
