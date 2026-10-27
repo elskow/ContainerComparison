@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.3.1)  27 OCT 2026 14:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.3.1)  27 OCT 2026 15:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -706,24 +706,24 @@ File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
-LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -793,20 +793,20 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Info: Redefining \microtypecontext on input line 31.
-Package microtype Info: Applying patch `item' on input line 31.
-Package microtype Info: Applying patch `toc' on input line 31.
-Package microtype Info: Applying patch `eqnum' on input line 31.
-Package microtype Info: Applying patch `footnote' on input line 31.
-Package microtype Info: Applying patch `verbatim' on input line 31.
-LaTeX Info: Redefining \microtypesetup on input line 31.
+LaTeX Info: Redefining \microtypecontext on input line 29.
+Package microtype Info: Applying patch `item' on input line 29.
+Package microtype Info: Applying patch `toc' on input line 29.
+Package microtype Info: Applying patch `eqnum' on input line 29.
+Package microtype Info: Applying patch `footnote' on input line 29.
+Package microtype Info: Applying patch `verbatim' on input line 29.
+LaTeX Info: Redefining \microtypesetup on input line 29.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 31.
+LaTeX Info: Redefining \showhyphens on input line 29.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -815,7 +815,7 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-Package hyperref Info: Link coloring ON on input line 31.
+Package hyperref Info: Link coloring ON on input line 29.
  (./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
@@ -828,121 +828,124 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/scsl' undefined
-(Font)              using `OT1/cmtt/m/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/m/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/n' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 31.
+(Font)              using `OT1/cmtt/m/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/it' undefined
-(Font)              using `OT1/cmtt/b/n' instead on input line 31.
+(Font)              using `OT1/cmtt/b/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/sl' undefined
-(Font)              using `OT1/cmtt/b/it' instead on input line 31.
+(Font)              using `OT1/cmtt/b/it' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/scit' undefined
-(Font)              using `OT1/cmtt/b/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/b/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/b/sc' undefined
-(Font)              using `OT1/cmtt/b/n' instead on input line 31.
+(Font)              using `OT1/cmtt/b/n' instead on input line 29.
 
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 31.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 29.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/it' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 31.
+(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 29.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/sl' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 31.
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 29.
 
 LaTeX Font Warning: Font shape `OT1/cmtt/bx/scsl' undefined
-(Font)              using `OT1/cmtt/bx/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/bx/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/bx/sc' undefined
-(Font)              using `OT1/cmtt/bx/n' instead on input line 31.
+(Font)              using `OT1/cmtt/bx/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sbx/sc' undefined
-(Font)              using `OT1/cmtt/sb/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/sb/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sb/n' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 31.
+(Font)              using `OT1/cmtt/m/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sb/it' undefined
-(Font)              using `OT1/cmtt/sb/n' instead on input line 31.
+(Font)              using `OT1/cmtt/sb/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sb/sl' undefined
-(Font)              using `OT1/cmtt/sb/it' instead on input line 31.
+(Font)              using `OT1/cmtt/sb/it' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sb/scit' undefined
-(Font)              using `OT1/cmtt/sb/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/sb/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sb/sc' undefined
-(Font)              using `OT1/cmtt/sb/n' instead on input line 31.
+(Font)              using `OT1/cmtt/sb/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/sbc/sc' undefined
-(Font)              using `OT1/cmtt/c/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/c/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/n' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 31.
+(Font)              using `OT1/cmtt/m/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/it' undefined
-(Font)              using `OT1/cmtt/c/n' instead on input line 31.
+(Font)              using `OT1/cmtt/c/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/sl' undefined
-(Font)              using `OT1/cmtt/c/it' instead on input line 31.
+(Font)              using `OT1/cmtt/c/it' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/scit' undefined
-(Font)              using `OT1/cmtt/c/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/c/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/c/sc' undefined
-(Font)              using `OT1/cmtt/c/n' instead on input line 31.
+(Font)              using `OT1/cmtt/c/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/lc/sc' undefined
-(Font)              using `OT1/cmtt/l/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/l/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/l/n' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 31.
+(Font)              using `OT1/cmtt/m/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/l/it' undefined
-(Font)              using `OT1/cmtt/l/n' instead on input line 31.
+(Font)              using `OT1/cmtt/l/n' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/l/sl' undefined
-(Font)              using `OT1/cmtt/l/it' instead on input line 31.
+(Font)              using `OT1/cmtt/l/it' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/l/scit' undefined
-(Font)              using `OT1/cmtt/l/sc' instead on input line 31.
+(Font)              using `OT1/cmtt/l/sc' instead on input line 29.
 
 
 LaTeX Font Warning: Font shape `OT1/cmtt/l/sc' undefined
-(Font)              using `OT1/cmtt/l/n' instead on input line 31.
+(Font)              using `OT1/cmtt/l/n' instead on input line 29.
 
 LaTeX Font Info:    Font shape `OT1/cmtt/m/ui' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 31.
+(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 29.
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/ui' in size <10.95> not available
-(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 31.
+(Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 29.
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/In' undefined
-(Font)              using `OT1/cmtt/m/n' instead on input line 31.
+(Font)              using `OT1/cmtt/m/n' instead on input line 29.
+
+
+LaTeX Warning: No \author given.
 
 (./intro.tex
 
@@ -951,8 +954,6 @@ LaTeX Font Warning: Font shape `OT1/cmtt/m/In' undefined
 {/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
 al/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}])
 (./method.tex
-
-[2]
 Overfull \hbox (8.55789pt too wide) in paragraph at lines 46--50
 []\OT1/cmr/bx/n/10.95 (-20) Timing\OT1/cmr/m/n/10.95 (-20) : hy-per-fine owns a
 ll wall-clock mea-sure-ments; in-process met-rics use \OT1/cmtt/l/it/10.95 time
@@ -960,6 +961,8 @@ ll wall-clock mea-sure-ments; in-process met-rics use \OT1/cmtt/l/it/10.95 time
  []
 
 
+
+[2]
 Overfull \hbox (59.1232pt too wide) in paragraph at lines 50--54
 []\OT1/cmr/bx/n/10.95 (-20) Statistics\OT1/cmr/m/n/10.95 (-20) : per-trial me-d
 i-ans feed Wilcoxon signed-rank tests for the pairs docker:rootful$\OMS/cmsy/m/
@@ -993,38 +996,45 @@ LaTeX Font Warning: Font shape `OMS/cmtt/m/n' undefined
 (Font)              for symbol `textbraceleft' on input line 5.
 
 
+LaTeX Warning: `h' float specifier changed to `ht'.
 
-[3]
-<figs/idle-footprint.pdf, id=144, 255.27959pt x 176.0822pt>
+<figs/idle-footprint.pdf, id=135, 255.27959pt x 176.0822pt>
 File: figs/idle-footprint.pdf Graphic file (type pdf)
 <use figs/idle-footprint.pdf>
 Package pdftex.def Info: figs/idle-footprint.pdf  used on input line 27.
 (pdftex.def)             Requested size: 276.5638pt x 190.78389pt.
-<figs/g2-lifecycle.pdf, id=145, 486.54358pt x 182.6865pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<figs/g2-lifecycle.pdf, id=136, 486.54358pt x 182.6865pt>
 File: figs/g2-lifecycle.pdf Graphic file (type pdf)
 <use figs/g2-lifecycle.pdf>
 Package pdftex.def Info: figs/g2-lifecycle.pdf  used on input line 62.
 (pdftex.def)             Requested size: 391.79755pt x 147.11388pt.
 
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+
+[3]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-
-[4 <./figs/idle-footprint.pdf>]
-<figs/overhead-summary.pdf, id=195, 486.20795pt x 168.22154pt>
+<figs/overhead-summary.pdf, id=142, 486.20795pt x 168.22154pt>
 File: figs/overhead-summary.pdf Graphic file (type pdf)
 <use figs/overhead-summary.pdf>
 Package pdftex.def Info: figs/overhead-summary.pdf  used on input line 120.
 (pdftex.def)             Requested size: 414.83868pt x 143.53314pt.
 
-
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figs/g5-scaling.pdf, id=197, 485.49683pt x 175.53932pt>
+<figs/g5-scaling.pdf, id=144, 485.49683pt x 175.53932pt>
 File: figs/g5-scaling.pdf Graphic file (type pdf)
 <use figs/g5-scaling.pdf>
 Package pdftex.def Info: figs/g5-scaling.pdf  used on input line 140.
@@ -1035,7 +1045,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figs/g6-node.pdf, id=198, 486.17009pt x 167.9274pt>
+<figs/g6-node.pdf, id=145, 486.17009pt x 167.9274pt>
 File: figs/g6-node.pdf Graphic file (type pdf)
 <use figs/g6-node.pdf>
 Package pdftex.def Info: figs/g6-node.pdf  used on input line 168.
@@ -1048,7 +1058,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
-[5 <./figs/g2-lifecycle.pdf>]) (./mechanisms.tex
+[4 <./figs/idle-footprint.pdf>]) (./mechanisms.tex
 (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
@@ -1076,7 +1086,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 
-[6 <./figs/overhead-summary.pdf> <./figs/g5-scaling.pdf>]
+[5 <./figs/g2-lifecycle.pdf>]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 29.
 
@@ -1120,7 +1130,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 
-[7 <./figs/g6-node.pdf>]
+[6]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 93.
@@ -1139,7 +1149,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 
-[8]
+[7 <./figs/overhead-summary.pdf> <./figs/g5-scaling.pdf>]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 120.
@@ -1153,6 +1163,8 @@ LaTeX Font Warning: Font shape `OT1/cmtt/m/it' in size <6.5> not available
 (Font)              size <6> substituted on input line 132.
 
 
+
+[8 <./figs/g6-node.pdf>]
 
 [9]
 
@@ -1188,13 +1200,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 814277EBBB2C24819AFB74856B9D0646;4469.
  ) 
 Here is how much of TeX's memory you used:
- 26664 strings out of 473190
- 486076 string characters out of 5715801
- 1318981 words of memory out of 5000000
- 49184 multiletter control sequences out of 15000+600000
- 576430 words of font info for 177 fonts, out of 8000000 for 9000
+ 26631 strings out of 473190
+ 485668 string characters out of 5715801
+ 1258468 words of memory out of 5000000
+ 49172 multiletter control sequences out of 15000+600000
+ 574114 words of font info for 163 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,11n,91p,1001b,2149s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,91p,1001b,2160s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb>
@@ -1204,20 +1216,17 @@ usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></us
 r/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/
 local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/loc
 al/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/
-texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/tex
-live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texl
-ive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texli
-ve/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb></usr/local/texlive
-/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/
-2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/local/texlive/20
-25/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/local/texlive/2025
-/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2025/t
-exmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/local/texlive/2025/tex
-mf-dist/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on main.pdf (11 pages, 346797 bytes).
+texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/t
+exlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/tex
+live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texl
+ive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive
+/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/local/texlive/2
+025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb>
+Output written on main.pdf (11 pages, 329323 bytes).
 PDF statistics:
- 627 PDF objects out of 1000 (max. 8388607)
- 375 compressed objects within 4 object streams
+ 612 PDF objects out of 1000 (max. 8388607)
+ 366 compressed objects within 4 object streams
  139 named destinations out of 1000 (max. 500000)
- 49886 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 43230 words of extra memory for PDF output out of 51595 (max. 10000000)
 

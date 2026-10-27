@@ -1,39 +1,45 @@
 % Network paths: kernel veth/bridge vs rootless pasta userspace relay.
 \begin{tikzpicture}[
   font=\scriptsize,
-  box/.style={draw, rounded corners=2pt, minimum height=5.5mm, inner sep=3pt, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, inner sep=4pt, align=center},
   kern/.style={box, fill=violet!10},
   userbox/.style={box, fill=blue!8},
-  lab/.style={font=\tiny\itshape, text=black!60},
-  arr/.style={-{Latex[length=1.6mm]}, thick},
+  lab/.style={font=\tiny, text=black!65},
+  note/.style={font=\tiny\itshape, text=black!60},
+  arr/.style={-{Latex[length=1.8mm]}, thick},
 ]
 
-% Docker / Podman-rootful: kernel path
+% Kernel path (docker rootful + podman rootful)
+\node[note, anchor=west] at (-0.4,1.05) {Rootful arms: the whole packet path stays in the kernel};
 \begin{scope}[local bounding box=kernel]
-  \node[userbox] (app) at (0,0) {iperf3 client\\(host)};
-  \node[kern, right=9mm of app] (veth) {veth pair};
-  \node[kern, right=7mm of veth] (br) {docker0 / netavark\\bridge (kernel)};
-  \node[kern, right=7mm of br] (veth2) {veth pair};
-  \node[userbox, right=9mm of veth2] (srv) {iperf3 server\\(container)};
-  \draw[arr] (app) -- (veth);
-  \draw[arr] (veth) -- (br);
-  \draw[arr] (br) -- (veth2);
+  \node[userbox](app)   at (0,0)    {iperf3 client\\(host)};
+  \node[kern]  (veth)   at (2.9,0)  {veth};
+  \node[kern]  (br)     at (5.3,0)  {bridge\\(docker0 /\\netavark)};
+  \node[kern]  (veth2)  at (7.9,0)  {veth};
+  \node[userbox](srv)   at (10.8,0) {iperf3 server\\(container)};
+  \draw[arr] (app)   -- (veth);
+  \draw[arr] (veth)  -- (br);
+  \draw[arr] (br)    -- (veth2);
   \draw[arr] (veth2) -- (srv);
 \end{scope}
-\node[lab, below=0.5mm of kernel.south, anchor=north]
-  {docker:rootful (90.4\,Gbit/s) and podman:rootful (77.9\,Gbit/s): entire path in-kernel};
+\node[note, below=2pt of kernel.south west, anchor=north west]
+  {measured TCP: docker:rootful 90.4\,Gbit/s \quad podman:rootful 77.9\,Gbit/s};
 
-% Podman rootless: pasta
-\begin{scope}[yshift=-30mm, local bounding box=rootless]
-  \node[userbox] (app2) at (0,0) {iperf3 client\\(host)};
-  \node[userbox, right=14mm of app2] (pasta) {pasta\\userspace TCP/IP relay};
-  \node[kern, right=10mm of pasta] (tap) {tap device\\(user ns)};
-  \node[userbox, right=9mm of tap] (srv2) {iperf3 server\\(container)};
-  \draw[arr] (app2) to[bend left=6] node[above, lab]{socket reads/writes} (pasta);
-  \draw[arr] (pasta) -- (tap);
-  \draw[arr] (tap) -- (srv2);
+% Pasta path (podman rootless)
+\begin{scope}[yshift=-32mm]
+  \node[note, anchor=west] at (-0.4,1.05) {Rootless Podman: pasta relays every segment through userspace};
+  \begin{scope}[local bounding box=rootless]
+    \node[userbox](app2)  at (0,0)    {iperf3 client\\(host)};
+    \node[userbox](pasta) at (4.0,0)  {pasta\\userspace TCP/IP relay};
+    \node[kern]  (tap)    at (8.0,0)  {tap device\\(inside user ns)};
+    \node[userbox](srv2)  at (11.3,0) {iperf3 server\\(container)};
+    \draw[arr] (app2) to[bend left=20]
+      node[lab, above=2pt]{socket reads/writes} (pasta);
+    \draw[arr] (pasta) -- (tap);
+    \draw[arr] (tap) -- (srv2);
+  \end{scope}
+  \node[note, below=2pt of rootless.south west, anchor=north west]
+    {measured TCP: podman:rootless 83.0\,Gbit/s --- userspace crossing costs $\sim$6--9\%};
 \end{scope}
-\node[lab, below=0.5mm of rootless.south, anchor=north]
-  {podman:rootless (83.0\,Gbit/s): packets cross userspace twice per direction (pasta default, containers.conf)};
 
 \end{tikzpicture}

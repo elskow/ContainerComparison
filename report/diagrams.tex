@@ -1,43 +1,46 @@
-% Architecture diagrams: control plane (daemon vs fork-exec) and network paths.
-% Included by report.tex; requires tikz + positioning + fit + arrows.meta.
+% Architecture diagrams: control plane (daemon vs fork-exec).
 \begin{tikzpicture}[
   font=\scriptsize,
-  box/.style={draw, rounded corners=2pt, minimum height=5.5mm, inner sep=3pt, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, inner sep=4pt, align=center},
   proc/.style={box, fill=blue!8},
   daemon/.style={box, fill=orange!15},
   shim/.style={box, fill=green!10},
-  userbox/.style={box, fill=gray!10},
-  lab/.style={font=\tiny\itshape, text=black!60},
-  arr/.style={-{Latex[length=1.6mm]}, thick},
-  hop/.style={arr, dashed},
+  db/.style={box, fill=gray!15},
+  lab/.style={font=\tiny, text=black!65},
+  note/.style={font=\tiny\itshape, text=black!60},
+  arr/.style={-{Latex[length=1.8mm]}, thick},
 ]
 
-% ---------------- Docker side ----------------
+% ---------------- Docker panel ----------------
+\node[note, anchor=west] at (-0.4,1.05) {Docker: resident daemon chain};
 \begin{scope}[local bounding box=docker]
-  \node[proc] (dcli) at (0,0) {docker CLI};
-  \node[daemon, right=8mm of dcli] (dockerd) {dockerd\\[-1pt]+ embedded BuildKit};
-  \node[daemon, right=8mm of dockerd] (ctd) {containerd};
-  \node[shim, right=8mm of ctd] (shim) {containerd-\\shim (runc v2)};
-  \node[shim, right=6mm of shim] (runc) {runc};
-  \draw[arr] (dcli) -- node[above, lab]{HTTP/unix} (dockerd);
-  \draw[arr] (dockerd) -- node[above, lab]{gRPC} (ctd);
-  \draw[arr] (ctd) -- node[above, lab]{private} (shim);
-  \draw[arr] (shim) -- (runc);
+  \node[proc]  (dcli)    at (0,0)    {docker CLI};
+  \node[daemon](dockerd) at (3.2,0)  {dockerd\\+ BuildKit};
+  \node[daemon](ctd)     at (6.4,0)  {containerd};
+  \node[shim]  (shim)    at (9.6,0)  {containerd-\\shim};
+  \node[shim]  (runc)    at (12.1,0) {runc};
+  \draw[arr] (dcli) -- node[lab, above=1pt]{HTTP} (dockerd);
+  \draw[arr] (dockerd) -- node[lab, above=1pt]{gRPC} (ctd);
+  \draw[arr] (ctd) -- node[lab, above=1pt]{private} (shim);
+  \draw[arr] (shim) -- node[lab, above=1pt]{exec} (runc);
 \end{scope}
-\node[lab, below=1mm of docker.south west, anchor=north west]
-  {resident processes: dockerd + containerd + one shim per container};
+\node[note, below=2pt of docker.south west, anchor=north west]
+  {always resident: dockerd + containerd + one shim per container};
 
-% ---------------- Podman side ----------------
-\begin{scope}[yshift=-32mm, local bounding box=podman]
-  \node[proc] (pcli) at (0,0) {podman CLI\\[-1pt]+ libpod in-process};
-  \node[box, fill=gray!20, right=8mm of pcli] (db) {SQLite\\state store};
-  \node[shim, right=10mm of db] (conmon) {conmon\\[-1pt](forked per container/exec)};
-  \node[shim, right=8mm of conmon] (crun) {runc};
-  \draw[arr] (pcli) -- (db);
-  \draw[arr] (pcli) to[bend left=8] node[above, lab]{fork+exec} (conmon);
-  \draw[arr] (conmon) -- (crun);
+% ---------------- Podman panel ----------------
+\begin{scope}[yshift=-30mm]
+  \node[note, anchor=west] at (-0.4,1.35) {Podman: engine runs in the CLI process};
+  \begin{scope}[local bounding box=podman]
+    \node[proc](pcli)    at (0,0)    {podman CLI\\+ libpod};
+    \node[db]  (db)      at (3.2,0)  {SQLite\\state store};
+    \node[shim](conmon)  at (6.6,0)  {conmon\\(fresh per\\container/exec)};
+    \node[shim](crun)    at (10.4,0) {runc};
+    \draw[arr] (pcli) -- node[lab, above=1pt]{read/write} (db);
+    \draw[arr] (pcli) to[bend left=18] node[lab, above=2pt]{fork+exec} (conmon);
+    \draw[arr] (conmon) -- node[lab, above=1pt]{exec} (crun);
+  \end{scope}
+  \node[note, below=2pt of podman.south west, anchor=north west]
+    {nothing resident at idle; conmon lives only while its container or exec session runs};
 \end{scope}
-\node[lab, below=1mm of podman.south west, anchor=north west]
-  {resident processes: none at idle; conmon lives only while a container/exec session runs};
 
 \end{tikzpicture}
