@@ -56,19 +56,53 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces node app: steady-state RPS (left) and CLI-issue-to-first-response (right). Serving is flat; startup control-plane cost is not.}}{7}{figure.caption.12}\protected@file@percent }
 \newlabel{fig:g6}{{5}{7}{node app: steady-state RPS (left) and CLI-issue-to-first-response (right). Serving is flat; startup control-plane cost is not}{figure.caption.12}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Exec: a warm shim vs a cold conmon ($5\times $)}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{lst:dexec1}{{1}{7}{\texttt {moby/client/container\_exec.go:45} --- CLI posts exec create to the resident daemon}{lstlisting.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces \texttt  {moby/client/container\_exec.go:45} --- CLI posts exec create to the resident daemon}}{7}{lstlisting.1}\protected@file@percent }
+\newlabel{lst:dexec2}{{2}{7}{\texttt {moby/daemon/exec.go:308} --- daemon reuses the live containerd task}{lstlisting.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces \texttt  {moby/daemon/exec.go:308} --- daemon reuses the live containerd task}}{7}{lstlisting.2}\protected@file@percent }
+\newlabel{lst:pexec}{{3}{7}{\texttt {podman/libpod/oci\_conmon\_exec\_common.go:419-437} --- a new conmon process per exec session}{lstlisting.3}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}{\ignorespaces \texttt  {podman/libpod/oci\_conmon\_exec\_common.go:419-437} --- a new conmon process per exec session}}{7}{lstlisting.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Run and ps: no daemon IPC ($1.6\times $ and $3\times $)}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{lst:prun}{{4}{7}{\texttt {podman/pkg/specgen/generate/container\_create.go:347-352} --- creation is an in-process library call}{lstlisting.4}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4}{\ignorespaces \texttt  {podman/pkg/specgen/generate/container\_create.go:347-352} --- creation is an in-process library call}}{7}{lstlisting.4}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces g6 medians across the three apps (issue = CLI call to first 200; TTFB = first 200 after \texttt  {run} returns; RPS = wrk 5\,s $\times $ 8 conns).}}{8}{table.caption.13}\protected@file@percent }
 \newlabel{tab:g6}{{8}{8}{g6 medians across the three apps (issue = CLI call to first 200; TTFB = first 200 after \texttt {run} returns; RPS = wrk 5\,s $\times $ 8 conns)}{table.caption.13}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Control-plane architecture. Docker keeps a resident daemon chain; Podman runs the engine in-process and delegates supervision to a fresh \texttt  {conmon} per container \emph  {and per exec session}.}}{8}{figure.caption.14}\protected@file@percent }
 \newlabel{fig:arch}{{6}{8}{Control-plane architecture. Docker keeps a resident daemon chain; Podman runs the engine in-process and delegates supervision to a fresh \texttt {conmon} per container \emph {and per exec session}}{figure.caption.14}{}}
+\newlabel{lst:prun2}{{5}{8}{\texttt {podman/libpod/container\_internal.go:1293-1300} --- start goes straight to the OCI runtime}{lstlisting.5}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {5}{\ignorespaces \texttt  {podman/libpod/container\_internal.go:1293-1300} --- start goes straight to the OCI runtime}}{8}{lstlisting.5}\protected@file@percent }
+\newlabel{lst:dps}{{6}{8}{\texttt {moby/client/container\_list.go:57} --- even \texttt {-q} is an API round-trip; filtering is client-side}{lstlisting.6}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6}{\ignorespaces \texttt  {moby/client/container\_list.go:57} --- even \texttt  {-q} is an API round-trip; filtering is client-side}}{8}{lstlisting.6}\protected@file@percent }
+\newlabel{lst:dps2}{{7}{8}{\texttt {moby/daemon/list.go:107-115} --- server builds full Summary objects for every container}{lstlisting.7}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {7}{\ignorespaces \texttt  {moby/daemon/list.go:107-115} --- server builds full Summary objects for every container}}{8}{lstlisting.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Networking: kernel path vs userspace relay ($\sim $16\%)}{8}{subsection.5.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta relay moves every segment through userspace twice per direction.}}{8}{figure.caption.15}\protected@file@percent }
-\newlabel{fig:net}{{7}{8}{Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta relay moves every segment through userspace twice per direction}{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta relay moves every segment through userspace twice per direction.}}{9}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:net}{{7}{9}{Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta relay moves every segment through userspace twice per direction}{figure.caption.15}{}}
+\newlabel{lst:veth}{{8}{9}{\texttt {moby/daemon/libnetwork/drivers/bridge/bridge\_linux.go:1141} --- veth pair creation, all in-kernel}{lstlisting.8}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {8}{\ignorespaces \texttt  {moby/daemon/libnetwork/drivers/bridge/bridge\_linux.go:1141} --- veth pair creation, all in-kernel}}{9}{lstlisting.8}\protected@file@percent }
+\newlabel{lst:pasta}{{9}{9}{\texttt {containers/common/pkg/config/default.go:288} --- pasta is the rootless default}{lstlisting.9}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {9}{\ignorespaces \texttt  {containers/common/pkg/config/default.go:288} --- pasta is the rootless default}}{9}{lstlisting.9}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Storage: why only rootless pays on writes ($-5.7\%$)}{9}{subsection.5.4}\protected@file@percent }
+\newlabel{lst:ovl}{{10}{9}{\texttt {containers/storage/types/options\_linux.go:25-46} --- rootless overlay driver selection heuristic}{lstlisting.10}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {10}{\ignorespaces \texttt  {containers/storage/types/options\_linux.go:25-46} --- rootless overlay driver selection heuristic}}{9}{lstlisting.10}\protected@file@percent }
+\newlabel{lst:xxattr}{{11}{9}{\texttt {containers/storage/drivers/overlay/overlay.go:1761-1764} --- userxattr added only for rootless mounts}{lstlisting.11}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {11}{\ignorespaces \texttt  {containers/storage/drivers/overlay/overlay.go:1761-1764} --- userxattr added only for rootless mounts}}{9}{lstlisting.11}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Build: BuildKit-in-dockerd vs buildah-in-process}{9}{subsection.5.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The idle cliff ($197\times $)}{9}{subsection.5.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Threats to Validity}{9}{section.6}\protected@file@percent }
-\newlabel{sec:threats}{{6}{9}{Threats to Validity}{section.6}{}}
+\newlabel{lst:bk}{{12}{9}{\texttt {moby/daemon/command/daemon.go:462-478} --- BuildKit is initialized inside dockerd itself}{lstlisting.12}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {12}{\ignorespaces \texttt  {moby/daemon/command/daemon.go:462-478} --- BuildKit is initialized inside dockerd itself}}{9}{lstlisting.12}\protected@file@percent }
+\newlabel{lst:bkrunc}{{13}{10}{\texttt {moby/daemon/internal/builder-next/executor\_linux.go:55-60} --- each RUN is a bare runc child}{lstlisting.13}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {13}{\ignorespaces \texttt  {moby/daemon/internal/builder-next/executor\_linux.go:55-60} --- each RUN is a bare runc child}}{10}{lstlisting.13}\protected@file@percent }
+\newlabel{lst:bld}{{14}{10}{\texttt {podman/libpod/runtime\_img.go:117-128} --- buildah runs in-process, sharing the store and network}{lstlisting.14}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {14}{\ignorespaces \texttt  {podman/libpod/runtime\_img.go:117-128} --- buildah runs in-process, sharing the store and network}}{10}{lstlisting.14}\protected@file@percent }
+\newlabel{lst:bld2}{{15}{10}{\texttt {buildah/run\_common.go:564-573} --- buildah drives the OCI runtime directly per RUN}{lstlisting.15}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {15}{\ignorespaces \texttt  {buildah/run\_common.go:564-573} --- buildah drives the OCI runtime directly per RUN}}{10}{lstlisting.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The idle cliff ($197\times $)}{10}{subsection.5.6}\protected@file@percent }
+\newlabel{lst:ctd}{{16}{10}{\texttt {moby/daemon/command/daemon.go:1178-1189} --- dockerd spawns and supervises containerd}{lstlisting.16}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {16}{\ignorespaces \texttt  {moby/daemon/command/daemon.go:1178-1189} --- dockerd spawns and supervises containerd}}{10}{lstlisting.16}\protected@file@percent }
+\newlabel{lst:rt}{{17}{10}{\texttt {containers/common/pkg/config/config.go:824-829} --- Podman's runtime preference: crun first (runc here, crun absent)}{lstlisting.17}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {17}{\ignorespaces \texttt  {containers/common/pkg/config/config.go:824-829} --- Podman's runtime preference: crun first (runc here, crun absent)}}{10}{lstlisting.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Threats to Validity}{10}{section.6}\protected@file@percent }
+\newlabel{sec:threats}{{6}{10}{Threats to Validity}{section.6}{}}
 \bibcite{felter2015}{1}
 \bibcite{kozhirbayev2017}{2}
 \bibcite{casalicchio2017}{3}
@@ -77,6 +111,6 @@
 \bibcite{baresi2023}{6}
 \bibcite{straesser2023}{7}
 \bibcite{redhat-perf}{8}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Reproducibility}{10}{section.7}\protected@file@percent }
-\newlabel{sec:repro}{{7}{10}{Reproducibility}{section.7}{}}
-\gdef \@abspage@last{10}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Reproducibility}{11}{section.7}\protected@file@percent }
+\newlabel{sec:repro}{{7}{11}{Reproducibility}{section.7}{}}
+\gdef \@abspage@last{11}
