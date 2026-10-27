@@ -1,0 +1,206 @@
+\section{Results}\label{sec:results}
+
+Dataset: 5{,}416 observations; 5 interleaved trials per group; all arms on the
+same VM and kernel. Full tables ship as
+\texttt{results/analysis/\{summary,overhead,wilcoxon\}.csv}; every figure below
+plots medians with interquartile-range error bars.
+
+\subsection{Idle footprint (g1)}
+
+\begin{table}[h]
+\centering
+\caption{Resident engine memory at idle and under load (medians).}
+\label{tab:idle}
+\begin{tabular}{lrr}
+\toprule
+Arm & Idle engine RSS (MiB) & RSS at 100 containers (MiB) \\
+\midrule
+docker:rootful & 154.6 & 725.7 \\
+podman:rootful & 0.8 & 106.6 \\
+podman:rootless & 0.8 & 106.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{figs/idle-footprint.pdf}
+\caption{Engine resident set at idle and while 100 containers run (log
+scale). Docker's daemon pair never shrinks; Podman has no daemon to keep.}
+\label{fig:idle}
+\end{figure}
+
+Docker holds a permanently resident daemon pair (dockerd + containerd,
+$\sim$155\,MB combined even with zero containers); Podman's fork-exec model
+leaves $\sim$0.8\,MB resident --- the CLI process exits and takes its engine
+with it. Under 100-container load Docker grows to 726\,MB and retains
+174\,MB after churn; Podman returns to baseline.
+
+\subsection{Lifecycle (g2, 100 reps each, hyperfine)}
+
+\begin{table}[h]
+\centering
+\caption{Lifecycle latency medians (ms). The native row is a bare
+fork+exit of \texttt{true}, the closest analog to the container operations.}
+\label{tab:lifecycle}
+\begin{tabular}{lrrrr}
+\toprule
+Operation & native & docker:rootful & podman:rootful & podman:rootless \\
+\midrule
+fork+exit \texttt{true} & 0.23 & --- & --- & --- \\
+exec \texttt{true} in container & (0.23) & 33.4 & 165.1 & 186.4 \\
+run + rm \texttt{true} & (0.23) & 394.8 & 471.5 & 337.3 \\
+rm stopped container & n/a & 50.3 & 56.1 & 66.4 \\
+stop running container & n/a & 10{,}173 & 10{,}263 & 10{,}243 \\
+nginx TTFB after start & n/a & 3.5 & 3.2 & 3.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/g2-lifecycle.pdf}
+\caption{Lifecycle operations (log scale). Exec is where Podman's
+conmon-per-session design costs the most; run+rm is where its lack of daemon
+IPC wins.}
+\label{fig:lifecycle}
+\end{figure}
+
+Percentages against the fork baseline ($14{,}000\times$ to $204{,}000\times$)
+quantify absolute container-enter cost, not a like-for-like ratio. The
+substantive comparisons are between engines: Podman rootful exec is
+$5\times$ Docker's, while Podman rootless run+rm is $\sim$15\% \emph{faster}
+than Docker's.
+
+\subsection{Image operations (g3)}
+
+\begin{table}[h]
+\centering
+\caption{Image operation medians; build max RSS from
+\texttt{/usr/bin/time -v}.}
+\label{tab:images}
+\begin{tabular}{lrrr}
+\toprule
+Operation & docker:rootful & podman:rootful & podman:rootless \\
+\midrule
+cold pull \texttt{alpine:3.20} (ms) & 5{,}792 & 5{,}340 & 5{,}436 \\
+cold build (ms) & 50{,}291 & 49{,}566 & 44{,}798 \\
+incremental rebuild (ms) & 445 & 566 & 442 \\
+build max RSS (KB) & 28{,}800 & 77{,}780 & 77{,}776 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Build times span $\sim$12\%; Podman rootless is fastest on cold build and
+pull. Docker's BuildKit executes each \texttt{RUN} as a short-lived bare
+\texttt{runc} child (peak RSS 28.8\,MB), while buildah runs the whole build
+inside the fat Podman process (77.8\,MB).
+
+\subsection{Steady-state resources (g4)}
+
+\begin{table}[h]
+\centering
+\caption{Steady-state overhead vs native (medians; overhead in parentheses).}
+\label{tab:g4}
+\begin{tabular}{lrrr}
+\toprule
+Test & docker:rootful & podman:rootful & podman:rootless \\
+\midrule
+CPU stress (kops/s) & 10.95 (+1.6\%) & 10.95 (+1.6\%) & 10.94 (+1.5\%) \\
+memory stress (kops/s) & 123.3 ($-0.0\%$) & 123.3 ($-0.1\%$) & 123.2 ($-0.1\%$) \\
+fio randread (IOPS) & 4{,}240 ($-0.7\%$) & 4{,}272 (+0.1\%) & 4{,}250 ($-0.4\%$) \\
+fio seqwrite (MB/s) & 339 (+1.7\%) & 328 ($-1.7\%$) & 315 ($-5.7\%$) \\
+iperf3 TCP (Gbit/s) & 90.4 & 77.9 & 83.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/overhead-summary.pdf}
+\caption{Overhead vs native across the four comparable g4 cells. Compute and
+memory paths are flat; only rootless sequential write is visibly off
+baseline.}
+\label{fig:overhead}
+\end{figure}
+
+Compute and memory overheads are $\le 1.7\%$ --- statistically
+indistinguishable from native. Rootless Podman's sequential-write penalty
+($-5.7\%$) is the only I/O cell above noise, consistent with overlayfs
+copy-up plus \texttt{userxattr} in the user namespace
+(Section~\ref{sec:mech}). Network is the structural differentiator: Docker's
+kernel veth/bridge path delivers $\sim$16\% more TCP throughput than Podman
+rootful's netavark bridge, and rootless Podman's pasta userspace relay
+concedes another $\sim$6\%.
+
+\subsection{Concurrency (g5)}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/g5-scaling.pdf}
+\caption{Spawn scaling from 10 to 100 containers. Podman's advantage is
+roughly constant per container, both sequential and parallel.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Concurrency medians.}
+\label{tab:g5}
+
+\begin{tabular}{lrrr}
+\toprule
+Test & docker:rootful & podman:rootful & podman:rootless \\
+\midrule
+spawn 100 sequential (s) & 24.50 & 15.38 & 15.42 \\
+spawn 100 parallel/16T (s) & 12.18 & 8.94 & 8.74 \\
+CLI \texttt{ps -q} latency $\times$900 (ms) & 74.4 & 23.1 & 29.1 \\
+engine RSS at $N{=}100$ (MiB) & 725.7 & 106.6 & 106.7 \\
+engine RSS after churn (MiB) & 174.2 & 0.8 & 0.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Real applications (g6)}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/g6-node.pdf}
+\caption{node app: steady-state RPS (left) and CLI-issue-to-first-response
+(right). Serving is flat; startup control-plane cost is not.}
+\label{fig:g6}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{g6 medians across the three apps (issue = CLI call to first 200;
+TTFB = first 200 after \texttt{run} returns; RPS = wrk 5\,s $\times$ 8 conns).}
+\label{tab:g6}
+\begin{tabular}{llrrr}
+\toprule
+App & Metric & docker:rootful & podman:rootful & podman:rootless \\
+\midrule
+echo & issue (ms) & 116.4 & 103.8 & 97.2 \\
+echo & steady RPS & 81{,}568 & 110{,}320 & 70{,}090 \\
+nginx & issue (ms) & 128.6 & 104.2 & 101.6 \\
+nginx & TTFB (ms) & 11.9 & 11.0 & 9.0 \\
+nginx & steady RPS & 80{,}338 & 97{,}922 & 87{,}405 \\
+node & issue (ms) & 128.0 & 101.9 & 103.0 \\
+node & steady RPS & 79{,}733 & 76{,}483 & 86{,}837 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Once serving, per-request p50 latencies are statistically flat across arms
+($\sim$0.09\,ms). Startup cost differences are the CLI/daemon control plane,
+not the apps: Docker's issue-to-serve is consistently the slowest of the
+three arms.
+
+\subsection{Statistical summary}
+
+All 67 Wilcoxon signed-rank tests on per-trial medians return
+$p \ge 0.0625$. With $n=5$ trials the minimum achievable two-sided $p$ is
+exactly 0.0625, so no pairwise engine difference reaches conventional
+significance; the reported gaps are consistent medians across five
+interleaved trials with tight IQRs (e.g.\ g2 exec IQR $\le$ 11\,ms on
+medians from 33 to 186\,ms), not proven population differences.

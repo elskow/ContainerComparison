@@ -1,0 +1,62 @@
+% Container Runtime Overhead: Docker vs Podman
+% Build: latexmk -pdf -cd main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{listings}
+\usepackage[htt]{hyphenat}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+  framerule=0.3pt,columns=fullflexible}
+
+\title{\bfseries Container Runtime Overhead: Docker vs Podman\\
+\large (Rootful and Rootless) Against a Native Linux Baseline}
+\author{Helmy Lukman\thanks{Faculty of Engineering, Universitas Negeri Surabaya.
+Harness, raw data, proofs, and analysis scripts: \texttt{bench/}, \texttt{results/}.}}
+\date{October 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We measure the overhead of three container execution arms --- Docker rootful,
+Podman rootful, and Podman rootless --- against a native-process baseline on a
+single KVM guest, across nine measurement dimensions grouped into six suites:
+idle footprint, lifecycle latency, image operations, steady-state resources,
+concurrency scaling, and real application serving. The design is paired and
+interleaved: five trials, each executing all arms in seeded-random order with
+the native arm first, 3 discarded warmups, hyperfine as the sole wall-clock
+authority, and tool-attributed metrics (pidstat, fio, iperf3, stress-ng, wrk);
+\texttt{docker stats}/\texttt{podman stats} are never used. 5{,}416 observations
+and 67 Wilcoxon signed-rank tests on per-trial medians show steady-state CPU,
+memory, and block-I/O overheads within $\pm1.7\%$ of native for every arm, while
+control-plane costs dominate: entering a container costs $145$--$800\times$ a
+bare fork, Podman spawns containers $1.6\times$ faster and answers CLI queries
+$3\times$ faster than Docker, Docker holds $155$\,MB resident at idle versus
+Podman's $0.8$\,MB, and rootless Podman's userspace network relay concedes
+$\sim$16\% TCP throughput to Docker's kernel veth path. We correlate every
+behavioral result with implementation evidence from the \texttt{moby},
+\texttt{podman}, and \texttt{containers/common} sources, and compile the
+mechanism-to-measurement map into annotated architecture diagrams.
+\end{abstract}
+
+\input{intro}
+\input{method}
+\input{results}
+\input{mechanisms}
+\input{threats}
+
+\end{document}

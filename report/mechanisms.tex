@@ -1,0 +1,107 @@
+\section{Why the Numbers Look Like This: Code-Level Mechanisms}\label{sec:mech}
+
+Every behavioral result above maps to a concrete architectural choice in the
+upstream sources (\texttt{moby}, \texttt{podman},
+\texttt{containers/common}; paths cited at current trees). The two control
+planes:
+
+\begin{figure}[h]
+\centering
+\input{diagrams}
+\caption{Control-plane architecture. Docker keeps a resident daemon chain;
+Podman runs the engine in-process and delegates supervision to a fresh
+\texttt{conmon} per container \emph{and per exec session}.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Exec: a warm shim vs a cold conmon ($5\times$)}
+
+\textbf{Docker} \texttt{exec} performs two HTTP calls into the already-running
+\texttt{dockerd} (\texttt{client/container\_exec.go:45,138}), which resolves
+the container in containerd and issues a gRPC
+\texttt{Task.Exec}~(\texttt{daemon/exec.go:307-308}) to the \emph{existing}
+per-container shim; runc then attaches to the live bundle. No daemon-side
+process is created.
+
+\textbf{Podman} \texttt{exec} fork+execs a \emph{fresh \texttt{conmon}} for
+every exec session (\texttt{libpod/oci\_conmon\_exec\_common.go:416-437},
+\texttt{-e --exec-attach --exec-process-spec}), performs a three-socketpair
+attach handshake (\texttt{oci\_conmon\_attach\_common.go:166-204}), waits on
+an exit-file (\texttt{container\_exec.go:990-999}), and persists the session
+in the SQLite state store (\texttt{container\_exec.go:829-832}). That
+cold-process chain is the measured $+132$\,ms (rootful) and $+153$\,ms
+(rootless) over Docker's warm-shim path.
+
+\subsection{Run and ps: no daemon IPC ($1.6\times$ and $3\times$)}
+
+\texttt{podman run} creates the container entirely in the CLI process
+(\texttt{pkg/specgen/generate/container\_create.go:345-352}; start at
+\texttt{libpod/container\_internal.go:1294-1300}), so the per-container work
+is one conmon spawn and direct runtime calls --- no HTTP, no gRPC. Docker's
+run crosses CLI$\to$dockerd HTTP$\to$containerd gRPC$\to$shim
+(\texttt{daemon/start.go:135-252}) and additionally spawns a shim process on
+first start (\texttt{daemon/runtime\_unix.go:33,57-63}).
+
+\texttt{podman ps -q} is a local SQLite read
+(\texttt{pkg/ps/ps.go:89-191} over \texttt{state.AllContainers}); Docker's
+\texttt{ps -q} is a full \texttt{GET /containers/json} round-trip whose
+server side builds complete summaries for every container
+(\texttt{daemon/list.go:107-186}) and only then lets the CLI strip IDs
+(\texttt{client/container\_list.go:57}). The 74\,ms vs 23--29\,ms gap is the
+HTTP + JSON + daemon hop.
+
+\subsection{Networking: kernel path vs userspace relay ($\sim$16\%)}
+
+\begin{figure}[h]
+\centering
+\input{diagrams-net}
+\caption{Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta
+relay moves every segment through userspace twice per direction.}
+\label{fig:net}
+\end{figure}
+
+Docker's bridge driver creates veth pairs and attaches them to a Linux
+bridge entirely in-kernel (\texttt{libnetwork/drivers/bridge/bridge\_linux.go:1141-1263}).
+Podman rootful uses netavark, also a kernel bridge
+(\texttt{common/pkg/config/default.go:291}); its 77.9 vs 90.4\,Gbit/s gap
+against Docker is driver-implementation overhead at the same kernel path.
+Rootless defaults to pasta (\texttt{default.go:288},
+\texttt{DefaultRootlessNetworkCmd}), which terminates TCP in a userspace
+process and re-injects via a tap device (\texttt{common/libnetwork/pasta/})
+--- yet still lands between the two rootful arms (83.0\,Gbit/s), showing the
+relay cost is real but smaller than rootful netavark's gap to Docker.
+
+\subsection{Storage: why only rootless pays on writes ($-5.7\%$)}
+
+All three arms use native kernel overlayfs. Rootless Podman mounts overlay
+\emph{inside the user namespace} with \texttt{userxattr}
+(\texttt{containers/storage/drivers/overlay/overlay.go:1762-1763}), selected
+by a kernel $\ge$5.13 heuristic because fuse-overlayfs, though installed on
+the guest, is only preferred when native overlay is unavailable
+(\texttt{types/options\_linux.go:25-54}). Writes into the upper layer carry
+user-namespace xattr and id-mapping costs; that is the only place rootless
+concedes measurably ($-5.7\%$ seqwrite), and it vanishes on read-only and
+metadata-light paths (randread $-0.4\%$).
+
+\subsection{Build: BuildKit-in-dockerd vs buildah-in-process}
+
+Docker builds run inside the resident daemon: an embedded BuildKit controller
+(\texttt{daemon/command/daemon.go:462-478}) executes each \texttt{RUN} as a
+short-lived bare \texttt{runc} child
+(\texttt{daemon/internal/builder-next/executor\_linux.go:47-81}) --- hence the
+small 28.8\,MB peak RSS. Podman's build is vendored buildah running in the
+CLI process (\texttt{libpod/runtime\_img.go:117-128}), spawning a runtime
+subprocess per \texttt{RUN} (\texttt{buildah/run\_common.go:564-589}); the
+measured 77.8\,MB peak is the whole engine resident in one process. The
+$-11\%$ rootless cold-build win comes from zero daemon IPC per step and
+in-process access to the same native overlay.
+
+\subsection{The idle cliff ($197\times$)}
+
+Dockerd supervises containerd as a child and keeps both resident
+(\texttt{command/daemon.go:1164-1195}), plus one shim per live container
+(726\,MB at $N{=}100$, 174\,MB residual after churn --- shim and IPC buffers
+not fully reclaimed). Podman's engine exists only while a command runs;
+state lives in SQLite and supervision lives in per-container conmons.
+The 155\,MB vs 0.8\,MB idle difference is therefore not an optimization but
+the architectural definition of daemonful vs daemonless.

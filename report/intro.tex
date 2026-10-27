@@ -1,0 +1,58 @@
+\section{Introduction}\label{sec:intro}
+
+Container runtimes are the default unit of deployment, yet their overhead is
+more often asserted than measured. This work measures it empirically for four
+execution arms on one Linux kernel:
+
+\begin{itemize}
+  \item \textbf{native} --- processes run directly on the host (baseline);
+  \item \textbf{docker:rootful} --- Docker Engine 29.1.3, privileged daemon, runc;
+  \item \textbf{podman:rootful} --- Podman 4.9.3 under \texttt{sudo}
+        (daemonless, but root), runc;
+  \item \textbf{podman:rootless} --- Podman 4.9.3 as an unprivileged user in a
+        user namespace, runc.
+\end{itemize}
+
+Three research questions structure the study:
+
+\begin{description}
+  \item[RQ1] What is the overhead of containerized execution versus native,
+        per resource dimension (idle footprint, lifecycle latency, image
+        operations, CPU, memory, network, disk I/O, concurrency, application
+        serving)?
+  \item[RQ2] Does daemonless Podman differ measurably from daemonized Docker
+        at equal privilege?
+  \item[RQ3] What does rootlessness cost? Comparing Podman rootless against
+        both rootful arms isolates the user-namespace, cgroup-delegation, and
+        rootless-network (pasta) price.
+\end{description}
+
+Every metric names its producer tool, and no metric is derived from
+\texttt{docker stats} or \texttt{podman stats}, whose sampling artifacts are
+documented by Red Hat~\cite{redhat-perf}. Beyond reporting magnitudes, we
+trace each measured difference back to the implementation that causes it
+(Section~\ref{sec:mech}), so the numbers are not just reproducible but
+\emph{explainable}.
+
+\section{Related Work}\label{sec:related}
+
+Felter et al.~\cite{felter2015} established the virtualization taxonomy and
+showed containers sit close to bare metal; we quantify the residual gap on
+modern runtimes. Kozhirbayev and Sinnot~\cite{kozhirbayev2017} compared
+container and VM performance across CaaS platforms. Casalicchio and
+Iannucci~\cite{casalicchio2017} measured Docker-in-Docker layered overhead and
+urged controlling storage driver and namespace configuration --- our fixed
+overlayfs setup and pinned kernel follow that advice. Djordjevic et
+al.~\cite{djordjevic2022} showed IoT-scenario overheads are
+workload-dependent, motivating our six test groups instead of a single
+composite score. Melo et al.~\cite{melo2023} benchmarked Docker vs Podman
+lifecycle operations with ${\sim}100$ repetitions for sub-second operations;
+our g2 follows that convention. Baresi et al.~\cite{baresi2023} and Straesser
+et al.~\cite{straesser2023} studied rootless execution and syscall overheads
+respectively; RQ3 targets the same question with a paired, interleaved design.
+
+Methodologically we adopt: interleaved shuffled trials with the native arm run
+first in each trial to decorrelate thermal and cache drift, 3 discarded
+warmups, hyperfine as the sole owner of wall-clock timing, host-side monotonic
+clocks, fio datasets sized above RAM with \texttt{direct=1} to defeat the page
+cache, and Wilcoxon signed-rank tests on per-trial medians.

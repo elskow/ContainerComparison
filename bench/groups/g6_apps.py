@@ -45,6 +45,9 @@ APPS: list[tuple[str, str, list[str], list[str], int]] = [
     ),
 ]
 
+# port each app listens on inside its container/image defaults
+CONTAINER_PORT = {"echo": 5678, "nginx": 80, "node": 5682}
+
 
 def _wait_http(url: str) -> float:
     """Poll until 200; returns elapsed ms or -1 on timeout."""
@@ -127,12 +130,14 @@ def run(ctx: TrialContext) -> None:
                         "nginx absent",
                     )
                     continue
+                # builtin conf, port via env is not supported by nginx; run on
+                # the benchmark port through -g override
                 proc_cmd = [
                     "nginx",
-                    "-c",
-                    str(EXAMPLE / "app-start" / "nginx-site.conf"),
                     "-p",
                     str(EXAMPLE / "app-start"),
+                    "-g",
+                    f"daemon off; listen {port};",
                 ]
             else:
                 if not binary_available("node"):
@@ -164,7 +169,7 @@ def run(ctx: TrialContext) -> None:
             t0 = now_ns()
             r = run_cmd(
                 prefix
-                + ["run", "-d", "--name", name, "-p", f"{port}:{port}"]
+                + ["run", "-d", "--name", name, "-p", f"{port}:{CONTAINER_PORT[label]}"]
                 + run_extra
                 + [image]
                 + cmd

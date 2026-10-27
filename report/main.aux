@@ -1,0 +1,82 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{redhat-perf}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{felter2015}
+\citation{kozhirbayev2017}
+\citation{casalicchio2017}
+\citation{djordjevic2022}
+\citation{melo2023}
+\citation{baresi2023}
+\citation{straesser2023}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Environment and Methodology}{2}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{2}{Environment and Methodology}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Test environment}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Benchmark environment. All arms share the same VM and kernel, so overhead-vs-native comparisons are internally valid.}}{2}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:env}{{1}{2}{Benchmark environment. All arms share the same VM and kernel, so overhead-vs-native comparisons are internally valid}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Experimental design}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Test groups}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Measurement suites. Each group isolates one overhead path.}}{3}{table.caption.2}\protected@file@percent }
+\newlabel{tab:groups}{{2}{3}{Measurement suites. Each group isolates one overhead path}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{3}{section.4}\protected@file@percent }
+\newlabel{sec:results}{{4}{3}{Results}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Idle footprint (g1)}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Resident engine memory at idle and under load (medians).}}{4}{table.caption.3}\protected@file@percent }
+\newlabel{tab:idle}{{3}{4}{Resident engine memory at idle and under load (medians)}{table.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Engine resident set at idle and while 100 containers run (log scale). Docker's daemon pair never shrinks; Podman has no daemon to keep.}}{4}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:idle}{{1}{4}{Engine resident set at idle and while 100 containers run (log scale). Docker's daemon pair never shrinks; Podman has no daemon to keep}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Lifecycle (g2, 100 reps each, hyperfine)}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Lifecycle latency medians (ms). The native row is a bare fork+exit of \texttt  {true}, the closest analog to the container operations.}}{4}{table.caption.5}\protected@file@percent }
+\newlabel{tab:lifecycle}{{4}{4}{Lifecycle latency medians (ms). The native row is a bare fork+exit of \texttt {true}, the closest analog to the container operations}{table.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Lifecycle operations (log scale). Exec is where Podman's conmon-per-session design costs the most; run+rm is where its lack of daemon IPC wins.}}{5}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:lifecycle}{{2}{5}{Lifecycle operations (log scale). Exec is where Podman's conmon-per-session design costs the most; run+rm is where its lack of daemon IPC wins}{figure.caption.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Image operation medians; build max RSS from \texttt  {/usr/bin/time -v}.}}{5}{table.caption.7}\protected@file@percent }
+\newlabel{tab:images}{{5}{5}{Image operation medians; build max RSS from \texttt {/usr/bin/time -v}}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Image operations (g3)}{5}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Steady-state resources (g4)}{5}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Steady-state overhead vs native (medians; overhead in parentheses).}}{5}{table.caption.8}\protected@file@percent }
+\newlabel{tab:g4}{{6}{5}{Steady-state overhead vs native (medians; overhead in parentheses)}{table.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Overhead vs native across the four comparable g4 cells. Compute and memory paths are flat; only rootless sequential write is visibly off baseline.}}{6}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:overhead}{{3}{6}{Overhead vs native across the four comparable g4 cells. Compute and memory paths are flat; only rootless sequential write is visibly off baseline}{figure.caption.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Spawn scaling from 10 to 100 containers. Podman's advantage is roughly constant per container, both sequential and parallel.}}{6}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:scaling}{{4}{6}{Spawn scaling from 10 to 100 containers. Podman's advantage is roughly constant per container, both sequential and parallel}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Concurrency (g5)}{6}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Real applications (g6)}{6}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Statistical summary}{6}{subsection.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Why the Numbers Look Like This: Code-Level Mechanisms}{6}{section.5}\protected@file@percent }
+\newlabel{sec:mech}{{5}{6}{Why the Numbers Look Like This: Code-Level Mechanisms}{section.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Concurrency medians.}}{7}{table.caption.11}\protected@file@percent }
+\newlabel{tab:g5}{{7}{7}{Concurrency medians}{table.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces node app: steady-state RPS (left) and CLI-issue-to-first-response (right). Serving is flat; startup control-plane cost is not.}}{7}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:g6}{{5}{7}{node app: steady-state RPS (left) and CLI-issue-to-first-response (right). Serving is flat; startup control-plane cost is not}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Exec: a warm shim vs a cold conmon ($5\times $)}{7}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Run and ps: no daemon IPC ($1.6\times $ and $3\times $)}{7}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces g6 medians across the three apps (issue = CLI call to first 200; TTFB = first 200 after \texttt  {run} returns; RPS = wrk 5\,s $\times $ 8 conns).}}{8}{table.caption.13}\protected@file@percent }
+\newlabel{tab:g6}{{8}{8}{g6 medians across the three apps (issue = CLI call to first 200; TTFB = first 200 after \texttt {run} returns; RPS = wrk 5\,s $\times $ 8 conns)}{table.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Control-plane architecture. Docker keeps a resident daemon chain; Podman runs the engine in-process and delegates supervision to a fresh \texttt  {conmon} per container \emph  {and per exec session}.}}{8}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:arch}{{6}{8}{Control-plane architecture. Docker keeps a resident daemon chain; Podman runs the engine in-process and delegates supervision to a fresh \texttt {conmon} per container \emph {and per exec session}}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Networking: kernel path vs userspace relay ($\sim $16\%)}{8}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta relay moves every segment through userspace twice per direction.}}{8}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:net}{{7}{8}{Packet paths. Rootful arms stay in-kernel; rootless Podman's pasta relay moves every segment through userspace twice per direction}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Storage: why only rootless pays on writes ($-5.7\%$)}{9}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Build: BuildKit-in-dockerd vs buildah-in-process}{9}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The idle cliff ($197\times $)}{9}{subsection.5.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Threats to Validity}{9}{section.6}\protected@file@percent }
+\newlabel{sec:threats}{{6}{9}{Threats to Validity}{section.6}{}}
+\bibcite{felter2015}{1}
+\bibcite{kozhirbayev2017}{2}
+\bibcite{casalicchio2017}{3}
+\bibcite{djordjevic2022}{4}
+\bibcite{melo2023}{5}
+\bibcite{baresi2023}{6}
+\bibcite{straesser2023}{7}
+\bibcite{redhat-perf}{8}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Reproducibility}{10}{section.7}\protected@file@percent }
+\newlabel{sec:repro}{{7}{10}{Reproducibility}{section.7}{}}
+\gdef \@abspage@last{10}

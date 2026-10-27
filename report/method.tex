@@ -1,0 +1,87 @@
+\section{Environment and Methodology}\label{sec:method}
+
+\subsection{Test environment}
+
+\begin{table}[h]
+\centering
+\caption{Benchmark environment. All arms share the same VM and kernel, so
+overhead-vs-native comparisons are internally valid.}
+\label{tab:env}
+\begin{tabular}{ll}
+\toprule
+Property & Value \\
+\midrule
+Host CPU & Intel i9-12900K (12th Gen), 4 vCPUs exposed to the VM \\
+Hypervisor & KVM (full virtualization, VT-x/EPT) \\
+Guest OS & Ubuntu 24.04.5 LTS, kernel 6.8.0-147-generic \\
+RAM & 12\,GB, no swap \\
+Disk & 40\,GB QEMU disk (ROTA=1) \\
+Docker & 29.1.3, runtime runc 1.3.4, storage driver \texttt{overlay2} \\
+Podman & 4.9.3, runtime runc 1.3.4, driver \texttt{overlay} (both modes), \\
+ & network backend \texttt{netavark}; rootless relay \texttt{pasta} \\
+OCI runtime & runc 1.3.4 on all arms --- recorded, not force-matched \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The whole software stack is pinned by a NixOS/Nix flake: \texttt{hyperfine},
+\texttt{sysstat}, \texttt{fio}, \texttt{iperf3}, \texttt{stress-ng},
+\texttt{uv}, plus guest configuration (CPU governor \texttt{performance},
+cron/timers disabled, dedicated \texttt{bench} user, \texttt{dockerSocket}
+disabled so Podman stays independent). The driver is a pure-Python package
+(\texttt{bench/}) executed with uv; results land in one long-format CSV
+\texttt{(ts,trial,engine,mode,group,test,rep,metric,unit,value)}, one row per
+observation.
+
+\subsection{Experimental design}
+
+\begin{itemize}
+  \item \textbf{Arms}: native, docker:rootful, podman:rootful,
+        podman:rootless. \texttt{sudo} prefixes the rootful arms' argv; the
+        native arm runs the identical workload binary directly on the host.
+  \item \textbf{Trials}: 5 interleaved trials; each trial executes all arms in
+        a seeded random order (seed 42), native always first, 60\,s cooldown
+        between arms.
+  \item \textbf{Warmup}: 3 discarded warmup repetitions before timed ones.
+  \item \textbf{Timing}: hyperfine owns all wall-clock measurements;
+        in-process metrics use \texttt{time.monotonic\_ns()} host-side;
+        container memory peak reads \texttt{memory.peak} from the container's
+        cgroup slice, never the engine API.
+  \item \textbf{Statistics}: per-trial medians feed Wilcoxon signed-rank tests
+        for the pairs docker:rootful$\leftrightarrow$podman:rootful and
+        docker:rootful$\leftrightarrow$podman:rootless; overhead is reported
+        as \% versus the same-cell native median.
+\end{itemize}
+
+\subsection{Test groups}
+
+\begin{table}[h]
+\centering
+\caption{Measurement suites. Each group isolates one overhead path.}
+\label{tab:groups}
+\begin{tabular}{p{2.1cm}p{5.2cm}p{6.4cm}}
+\toprule
+Group & What it isolates & Key metrics \\
+\midrule
+g1 idle & runtime resident footprint & RSS (pidstat 5$\times$60\,s), cgroup
+\texttt{memory.peak}, PIDs, start-to-ready \\
+g2 lifecycle & per-operation engine cost & hyperfine: run, exec, stop, rm;
+100 reps each \\
+g3 image ops & storage-layer cost & cold pull, cold + incremental multistage
+build, \texttt{/usr/bin/time -v} max RSS \\
+g4 workload & steady-state resources & stress-ng CPU/memory, iperf3
+host$\leftrightarrow$container, fio randread 4k / seqwrite 1M
+(\texttt{direct=1}) \\
+g5 concurrency & scaling and churn & spawn $N\in\{10,50,100\}$ sequential +
+16-thread parallel, CLI \texttt{ps -q} latency $\times$900, engine RSS \\
+g6 real apps & end-to-end serving & echo (Go static), nginx (static site),
+node (per-request fib): startup TTFB + wrk p50/p99/RPS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each g6 app isolates a different serving path: echo is nearly pure engine
+overhead (static Go binary), nginx adds an event loop and network stack, node
+adds an app runtime with per-request fib computation. Native arms run the same
+binaries directly on the host; absent host binaries are logged as
+\texttt{skipped} rows rather than silently dropped.
