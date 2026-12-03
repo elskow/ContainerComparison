@@ -8,10 +8,12 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 import shutil
 
 import argparse
 import json
+from datetime import datetime, timezone
 import random
 import sys
 from pathlib import Path
@@ -19,16 +21,21 @@ from pathlib import Path
 from . import engines
 from .common import (ENV_DIR, Arm, CsvWriter, NATIVE_ARM, TrialContext, engine_available,
                      shuffle_arms)
-from .groups import g1_idle, g2_lifecycle, g3_images, g4_workload, g5_concurrency, g6_apps
+GROUP_NAMES = ("g1", "g2", "g3", "g4", "g5", "g6")
 
-GROUPS = {
-    "g1": g1_idle,
-    "g2": g2_lifecycle,
-    "g3": g3_images,
-    "g4": g4_workload,
-    "g5": g5_concurrency,
-    "g6": g6_apps,
-}
+_groups: dict | None = None
+
+
+def groups_map() -> dict:
+    """Import group modules lazily: they read duration env vars at import time,
+    so a demo profile must be applied before this runs."""
+    global _groups
+    if _groups is None:
+        from .groups import (g1_idle, g2_lifecycle, g3_images, g4_workload,
+                             g5_concurrency, g6_apps)
+        _groups = {"g1": g1_idle, "g2": g2_lifecycle, "g3": g3_images,
+                   "g4": g4_workload, "g5": g5_concurrency, "g6": g6_apps}
+    return _groups
 
 
 def parse_modes(spec: str) -> list[Arm]:
@@ -49,7 +56,7 @@ def run_trial(trial: int, arm: Arm, writer: CsvWriter, rng: random.Random, group
     try:
         for g in groups:
             print(f"  -> {g}", flush=True)
-            GROUPS[g].run(ctx)
+            groups_map()[g].run(ctx)
     except Exception as exc:  # keep the campaign alive; the row gap marks the hole
         import traceback
         print(f"[error] trial {trial} {arm.tag}: {exc!r}", flush=True)
@@ -62,8 +69,13 @@ def cmd_bench(args: argparse.Namespace) -> int:
     arms = parse_modes(args.modes)
     if "native" not in {a.engine for a in arms}:
         arms = [NATIVE_ARM] + arms
-    groups = list(GROUPS) if args.group == "all" else [args.group]
-    writer = CsvWriter()
+    groups = list(GROUP_NAMES) if args.group == "all" else [args.group]
+    if getattr(args, "demo", False):
+        demo_dir = Path("results") / "demo"
+        demo_dir.mkdir(parents=True, exist_ok=True)
+        writer = CsvWriter(demo_dir / f"run-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.csv")
+    else:
+        writer = CsvWriter()
     rng = random.Random(args.seed)
     try:
         for trial in range(1, args.trials + 1):
@@ -74,6 +86,35 @@ def cmd_bench(args: argparse.Namespace) -> int:
         writer.close()
     print(f"results: {writer.path}", flush=True)
     return 0
+
+
+DEMO_ENV = {
+    "BENCH_COOLDOWN_S": "2",
+    "BENCH_IDLE_WAIT_S": "10",
+    "BENCH_PIDSTAT_INTERVAL_S": "2",
+    "BENCH_PIDSTAT_COUNT": "3",
+    "BENCH_LIFECYCLE_RUNS": "3",
+    "BENCH_APP_START_RUNS": "3",
+    "BENCH_PULL_REPS": "2",
+    "BENCH_BUILD_REPS": "1",
+    "BENCH_STRESS_SECONDS": "5",
+    "BENCH_FIO_RUNTIME_S": "5",
+    "BENCH_FIO_SIZE_MB": "512",
+    "BENCH_SPAWN_SIZES": "5,10",
+    "BENCH_CLI_LATENCY_REPS": "5",
+    "BENCH_WRK_DURATION": "1s",
+}
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    """Short-time campaign: same code path, reduced durations and repetitions.
+
+    Every number still comes from the real tools; only counts and durations
+    shrink. A demo run is for showing the procedure, not for the report.
+    """
+    os.environ.update(DEMO_ENV)
+    args.demo = True
+    return cmd_bench(args)
 
 
 def cmd_env_report(args: argparse.Namespace) -> int:
@@ -95,11 +136,18 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     b = sub.add_parser("bench")
-    b.add_argument("--group", choices=list(GROUPS) + ["all"], default="all")
+    b.add_argument("--group", choices=list(GROUP_NAMES) + ["all"], default="all")
     b.add_argument("--trials", type=int, default=5)
     b.add_argument("--modes", default="docker:rootful,podman:rootful,podman:rootless")
     b.add_argument("--seed", type=int, default=42)
     b.set_defaults(fn=cmd_bench)
+
+    d = sub.add_parser("demo")
+    d.add_argument("--group", choices=list(GROUP_NAMES) + ["all"], default="all")
+    d.add_argument("--trials", type=int, default=1)
+    d.add_argument("--modes", default="docker:rootful,podman:rootful,podman:rootless")
+    d.add_argument("--seed", type=int, default=42)
+    d.set_defaults(fn=cmd_demo)
 
     e = sub.add_parser("env-report")
     e.set_defaults(fn=cmd_env_report)

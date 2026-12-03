@@ -14,6 +14,8 @@ wrk runs on the host; container serves on a per-arm loopback port.
 
 from __future__ import annotations
 
+import os
+
 import time
 from pathlib import Path
 
@@ -23,7 +25,7 @@ from ..common import TrialContext, binary_available, now_ns, run_cmd
 EXAMPLE = Path(__file__).resolve().parents[2] / "example"
 START_BUDGET_S = 30
 POLL_S = 0.005
-WRK_DURATION = "5s"
+WRK_DURATION = os.environ.get("BENCH_WRK_DURATION", "5s")
 WRK_CONNECTIONS = "8"
 
 # (label, image, [run extra], [container cmd], port)
@@ -151,7 +153,6 @@ def run(ctx: TrialContext) -> None:
                     )
                     continue
                 proc_cmd = ["node", str(EXAMPLE / "app-start" / "node" / "server.js")]
-            import os
             import signal
             from subprocess import Popen
 

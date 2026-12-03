@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
+import os
 import time
 
 from .. import engines
 from ..common import TrialContext, run_cmd
 
-IDLE_WAIT_S = 300
-PIDSTAT_INTERVAL = 60
-PIDSTAT_COUNT = 5
+IDLE_WAIT_S = int(os.environ.get("BENCH_IDLE_WAIT_S", "300"))
+PIDSTAT_INTERVAL = int(os.environ.get("BENCH_PIDSTAT_INTERVAL_S", "60"))
+PIDSTAT_COUNT = int(os.environ.get("BENCH_PIDSTAT_COUNT", "5"))
 
 
 def _pidstat(arm_pids: list[int]) -> str:

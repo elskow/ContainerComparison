@@ -6,6 +6,8 @@ Everything writes observations in long format CSV:
 
 from __future__ import annotations
 
+import os
+
 import csv
 import json
 import random
@@ -34,7 +36,7 @@ CSV_FIELDS = [
     "value",
 ]
 
-COOLDOWN_SECONDS = 60.0
+COOLDOWN_SECONDS = float(os.environ.get("BENCH_COOLDOWN_S", "60"))
 WARMUP_RUNS = 3
 
 

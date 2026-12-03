@@ -11,6 +11,8 @@ arm installs stress-ng/fio via apk (cached after first run of the campaign).
 
 from __future__ import annotations
 
+import os
+
 import json
 import re
 import shutil
@@ -22,9 +24,9 @@ from ..common import TrialContext, run_cmd
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "example"
 NCPUS = 4  # workload width; host keeps >=1 core for engine side
-STRESS_SECONDS = 30
-FIO_RUNTIME_S = 30
-FIO_SIZE_MB = 8192  # dataset > RAM of small VMs; direct=1 defeats page cache
+STRESS_SECONDS = int(os.environ.get("BENCH_STRESS_SECONDS", "30"))
+FIO_RUNTIME_S = int(os.environ.get("BENCH_FIO_RUNTIME_S", "30"))
+FIO_SIZE_MB = int(os.environ.get("BENCH_FIO_SIZE_MB", "8192"))
 TOOL_SETUP = "apk add -q stress-ng fio iperf3 >/dev/null 2>&1"
 
 

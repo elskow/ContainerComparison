@@ -1,4 +1,3 @@
-% Network paths: kernel veth/bridge vs rootless pasta userspace relay.
 \begin{tikzpicture}[
   font=\scriptsize,
   box/.style={draw, rounded corners=2pt, minimum height=7mm, inner sep=4pt, align=center},
@@ -9,7 +8,6 @@
   arr/.style={-{Latex[length=1.8mm]}, thick},
 ]
 
-% Kernel path (docker rootful + podman rootful)
 \node[note, anchor=west] at (-0.4,1.05) {Rootful arms: the whole packet path stays in the kernel};
 \begin{scope}[local bounding box=kernel]
   \node[userbox](app)   at (0,0)    {iperf3 client\\(host)};
@@ -25,7 +23,6 @@
 \node[note, below=2pt of kernel.south west, anchor=north west]
   {measured TCP: docker:rootful 90.4\,Gbit/s \quad podman:rootful 77.9\,Gbit/s};
 
-% Pasta path (podman rootless)
 \begin{scope}[yshift=-32mm]
   \node[note, anchor=west] at (-0.4,1.05) {Rootless Podman: pasta relays every segment through userspace};
   \begin{scope}[local bounding box=rootless]

@@ -6,13 +6,14 @@ this module translates its output into long-format rows.
 
 from __future__ import annotations
 
+import os
 import time
 
 from .. import engines
 from ..common import TrialContext, hyperfine, now_ns, run_cmd
 
-LIFECYCLE_RUNS = 20  # hyperfine runs per command (sub-second ops)
-APP_START_RUNS = 20
+LIFECYCLE_RUNS = int(os.environ.get("BENCH_LIFECYCLE_RUNS", "20"))
+APP_START_RUNS = int(os.environ.get("BENCH_APP_START_RUNS", "20"))
 APP_POLL_INTERVAL_S = 0.005
 
 

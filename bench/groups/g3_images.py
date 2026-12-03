@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import re
 from pathlib import Path
 
@@ -10,8 +12,8 @@ from ..common import TrialContext, clear_engine_caches, now_ns, run_cmd
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "example"
 PULL_IMAGE = "nginx:1.27"
-PULL_REPS = 10
-BUILD_REPS = 5
+PULL_REPS = int(os.environ.get("BENCH_PULL_REPS", "10"))
+BUILD_REPS = int(os.environ.get("BENCH_BUILD_REPS", "5"))
 
 
 def _time_subprocess(cmd: list[str]) -> tuple[float, int | None, str]:

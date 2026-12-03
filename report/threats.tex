@@ -77,6 +77,40 @@ Cloud and Internet Computing (CCGrid~2023)}, 2023.
 
 \end{thebibliography}
 
+\section{Demonstrating the Procedure}\label{sec:demo}
+
+The full campaign takes hours because several cells are long by design: a
+300-second idle settling period, 8\,GiB fio datasets, 100-container spawn
+runs, and 100 repetitions per lifecycle operation. The same code path can be
+run in a short mode for a live demonstration, where every measurement still
+comes from the same tools (hyperfine, pidstat, fio, iperf3, stress-ng, wrk)
+and only durations and repetition counts shrink:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Setting & full campaign & demo \\
+\midrule
+cooldown between arms & 60\,s & 2\,s \\
+idle settle before pidstat & 300\,s & 10\,s \\
+hyperfine runs per operation & 20 & 3 \\
+cold pulls / cold builds & 10 / 5 & 2 / 1 \\
+stress-ng and fio windows & 30\,s & 5\,s \\
+fio dataset & 8\,GiB & 512\,MiB \\
+spawn counts & 10, 50, 100 & 5, 10 \\
+wrk steady-state load & 5\,s & 1\,s \\
+\midrule
+wall time, one trial & hours & about 20\,min (four arms) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A demo run writes to a separate output directory, so its numbers never enter
+the analysis reported here. Demo figures show the procedure and the relative
+ordering of the arms; the quantitative claims in
+section~\ref{sec:results} rest on the full-profile campaign only.
+
 \appendix
 \FloatBarrier
 \section{Full Summary Tables}\label{app:tables}

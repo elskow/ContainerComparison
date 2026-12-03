@@ -1,4 +1,3 @@
-% Architecture diagrams: control plane (daemon vs fork-exec).
 \begin{tikzpicture}[
   font=\scriptsize,
   box/.style={draw, rounded corners=2pt, minimum height=7mm, inner sep=4pt, align=center},
@@ -11,7 +10,6 @@
   arr/.style={-{Latex[length=1.8mm]}, thick},
 ]
 
-% ---------------- Docker panel ----------------
 \node[note, anchor=west] at (-0.4,1.05) {Docker: resident daemon chain};
 \begin{scope}[local bounding box=docker]
   \node[proc]  (dcli)    at (0,0)    {docker CLI};
@@ -27,7 +25,6 @@
 \node[note, below=2pt of docker.south west, anchor=north west]
   {always resident: dockerd + containerd + one shim per container};
 
-% ---------------- Podman panel ----------------
 \begin{scope}[yshift=-30mm]
   \node[note, anchor=west] at (-0.4,1.35) {Podman: engine runs in the CLI process};
   \begin{scope}[local bounding box=podman]

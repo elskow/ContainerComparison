@@ -3,6 +3,8 @@ aggregate memory, idle-footprint re-check after churn."""
 
 from __future__ import annotations
 
+import os
+
 from concurrent.futures import ThreadPoolExecutor
 
 from .. import engines
@@ -10,7 +12,8 @@ from ..common import TrialContext, now_ns, run_cmd
 
 CONTAINER_MEM_LIMIT = "64m"
 CONTAINER_CPUS = "0.5"
-CLI_LATENCY_REPS = 30
+SPAWN_SIZES = tuple(int(x) for x in os.environ.get("BENCH_SPAWN_SIZES", "10,50,100").split(","))
+CLI_LATENCY_REPS = int(os.environ.get("BENCH_CLI_LATENCY_REPS", "30"))
 PARALLEL_WORKERS = 16
 
 
@@ -67,7 +70,7 @@ def run(ctx: TrialContext) -> None:
     if arm.engine == "native":
         # Native fork baseline for concurrency lives in g2 (native-true);
         # a native sleep-farm would only reproduce g2's number at higher N.
-        for n in (10, 50, 100):
+        for n in SPAWN_SIZES:
             ctx.log("g5", "native-note", n, "note", "-", "baseline = g2 native-true")
         return
 
@@ -75,7 +78,7 @@ def run(ctx: TrialContext) -> None:
     engines.ensure_image(arm, engines.SLEEP_IMAGE)
     base = f"bench-g5-{ctx.trial}"
 
-    for n in (10, 50, 100):
+    for n in SPAWN_SIZES:
         for kind in ("seq", "par"):
             total_s, names = _spawn(
                 prefix, n, f"{base}-{kind}{n}", parallel=(kind == "par")
